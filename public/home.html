@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WICO-2026</title>
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <header>
+      <h1>🌊 Bút thử và phân tích nước</h1>
+      <button class="btn-open-picker" onclick="openPicker()">
+        📍 <span id="header-location">Chọn điểm đo</span> ▾
+      </button>
+    </header>
+
+    <!-- SENSOR CARDS -->
+    <div class="top-panel">
+      <div class="card sensor-card" data-sensor="turbidity">
+        <h3>Độ đục</h3>
+        <div class="value" id="turbidity">--</div>
+      </div>
+      <div class="card sensor-card" data-sensor="tds">
+        <h3>TDS</h3>
+        <div class="value" id="tds">--</div>
+      </div>
+      <div class="card sensor-card" data-sensor="ph">
+        <h3>pH</h3>
+        <div class="value" id="ph">--</div>
+      </div>
+      <div class="card sensor-card" data-sensor="temperature">
+        <h3>Nhiệt độ nước</h3>
+        <div class="value" id="temperature">--</div>
+      </div>
+      <div class="card ai-card" id="openAI">
+        <h3>AI Phân tích</h3>
+        <div class="value">Xem</div>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div id="map"></div>
+
+  </div>
+
+  <!-- ===== MODAL: CHỌN / THÊM ĐIỂM ===== -->
+  <div id="pickerModal" class="modal" onclick="closePicker(event)">
+    <div class="modal-content picker-modal">
+      <span class="close" onclick="closePicker()">&times;</span>
+      <h2>📍 Quản lý điểm đo</h2>
+
+      <!-- CỘT TRÁI: THÊM ĐIỂM MỚI -->
+      <div class="add-section">
+        <h3>Thêm điểm mới</h3>
+        <div class="add-form">
+          <label class="field-label">Tên điểm đo</label>
+          <input type="text" id="add-name" placeholder="VD: Hồ Núi Cốc, Sông Cầu..." />
+
+          <label class="field-label">Toạ độ</label>
+          <div class="coord-row">
+            <div class="coord-field">
+              <span class="coord-prefix">Lat</span>
+              <input type="number" id="add-lat" placeholder="21.5900" step="0.0001" />
+            </div>
+            <div class="coord-field">
+              <span class="coord-prefix">Lng</span>
+              <input type="number" id="add-lng" placeholder="105.8400" step="0.0001" />
+            </div>
+          </div>
+
+          <p class="map-hint">🖱 Click lên bản đồ bên dưới để chọn toạ độ tự động</p>
+          <div id="mini-map"></div>
+
+          <button class="btn-add" onclick="addLocation()">➕ Thêm điểm đo</button>
+          <div class="add-msg" id="add-msg"></div>
+        </div>
+      </div>
+
+      <!-- CỘT PHẢI: DANH SÁCH -->
+      <div class="list-section">
+        <h3>Chọn điểm để xem dữ liệu</h3>
+        <div class="loc-list" id="loc-list">
+          <p class="loading">Đang tải...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: CHART ===== -->
+  <div id="chartModal" class="modal" onclick="closeModal('chartModal',event)">
+    <div class="modal-content">
+      <span class="close" id="closeChart">&times;</span>
+      <h2 id="chartTitle"></h2>
+      <canvas id="sensorChart"></canvas>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: AI ===== -->
+  <div id="analysisModal" class="modal" onclick="closeModal('analysisModal',event)">
+    <div class="modal-content analysis-modal">
+      <span class="close" id="closeAnalysis">&times;</span>
+      <h2>🤖 Phân tích AI mới nhất</h2>
+      <div id="analysisContent">Đang tải...</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
